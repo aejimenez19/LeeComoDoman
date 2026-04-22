@@ -1,0 +1,154 @@
+<div class="pt-20 px-4 max-w-4xl mx-auto">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">Palabras</h1>
+
+  <form (ngSubmit)="addWord()" class="flex gap-2 mb-6">
+    <input
+      type="text"
+      [(ngModel)]="newWordText"
+      name="newWord"
+      placeholder="Nueva palabra"
+      class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+    />
+    <label class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg cursor-pointer">
+      <input
+        type="checkbox"
+        [(ngModel)]="newWordSelected"
+        name="newWordSelected"
+        class="w-5 h-5 text-red-600 focus:ring-red-500"
+      />
+      <span class="text-gray-700">Seleccionado</span>
+    </label>
+    <button
+      type="submit"
+      class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+    >
+      Agregar
+    </button>
+  </form>
+
+  @if (loading()) {
+    <p class="text-gray-500">Cargando...</p>
+  } @else {
+    <div class="grid grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-lg font-semibold text-gray-700 mb-3">Seleccionadas</h2>
+        @if (selectedWords().length === 0) {
+          <p class="text-gray-500 text-sm">No hay palabras seleccionadas</p>
+        } @else {
+          <ul class="space-y-2">
+            @for (word of selectedWords(); track word.id) {
+              <li class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg">
+                @if (editingId() === word.id) {
+                  <div class="flex items-center gap-2 flex-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="editingText"
+                      name="editText"
+                      class="flex-1 px-2 py-1 border border-gray-300 rounded"
+                    />
+                    <button
+                      (click)="saveEdit(word)"
+                      class="text-green-600 hover:text-green-800 text-sm"
+                    >
+                      Guardar
+                    </button>
+                    <button
+                      (click)="cancelEdit()"
+                      class="text-gray-600 hover:text-gray-800 text-sm"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                } @else {
+                  <div class="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      [checked]="word.selected"
+                      (change)="toggleSelection(word)"
+                      class="w-5 h-5 text-red-600 focus:ring-red-500"
+                    />
+                    <span class="text-lg">{{ word.text }}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button
+                      (click)="startEdit(word)"
+                      class="text-blue-600 hover:text-blue-800 text-sm"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      (click)="deleteWord(word.id!)"
+                      class="text-red-600 hover:text-red-800 text-sm"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-gray-700 mb-3">Sin seleccionar</h2>
+        @if (unselectedWords().length === 0) {
+          <p class="text-gray-500 text-sm">No hay palabras sin seleccionar</p>
+        } @else {
+          <ul class="space-y-2">
+            @for (word of unselectedWords(); track word.id) {
+              <li class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg">
+                @if (editingId() === word.id) {
+                  <div class="flex items-center gap-2 flex-1">
+                    <input
+                      type="text"
+                      [(ngModel)]="editingText"
+                      name="editText"
+                      class="flex-1 px-2 py-1 border border-gray-300 rounded"
+                    />
+                    <button
+                      (click)="saveEdit(word)"
+                      class="text-green-600 hover:text-green-800 text-sm"
+                    >
+                      Guardar
+                    </button>
+                    <button
+                      (click)="cancelEdit()"
+                      class="text-gray-600 hover:text-gray-800 text-sm"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                } @else {
+                  <div class="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      [checked]="word.selected"
+                      (change)="toggleSelection(word)"
+                      class="w-5 h-5 text-red-600 focus:ring-red-500"
+                    />
+                    <span class="text-lg">{{ word.text }}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button
+                      (click)="startEdit(word)"
+                      class="text-blue-600 hover:text-blue-800 text-sm"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      (click)="deleteWord(word.id!)"
+                      class="text-red-600 hover:text-red-800 text-sm"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</div>

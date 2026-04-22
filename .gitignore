@@ -1,0 +1,15 @@
+# LeeComoDoman (Angular Frontend)
+LeeComoDoman/node_modules/
+LeeComoDoman/dist/
+LeeComoDoman/.angular/
+LeeComoDoman/ coverage/
+LeeComoDoman/tmp/
+LeeComoDoman/out-tsc/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
