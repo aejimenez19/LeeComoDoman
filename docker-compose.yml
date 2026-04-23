@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: doman-postgres
+    networks:
+      - doman-network
+    environment:
+      POSTGRES_DB: domandb
+      POSTGRES_USER: domanuser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-domanpass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U domanuser -d domandb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./domanservice
+      dockerfile: Dockerfile
+    container_name: doman-backend
+    networks:
+      - doman-network
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/domandb
+      DB_USERNAME: domanuser
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-domanpass}
+      CORS_ALLOWED_ORIGINS: "http://localhost:4201"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./LeeComoDoman
+      dockerfile: Dockerfile
+    container_name: doman-frontend
+    networks:
+      - doman-network
+    ports:
+      - "4201:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+networks:
+  doman-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
